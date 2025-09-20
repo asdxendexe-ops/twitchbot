@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: gold;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 50%;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #444;
+        }
+        tr:nth-child(1) td { color: gold; font-weight: bold; }
+        tr:nth-child(2) td { color: silver; font-weight: bold; }
+        tr:nth-child(3) td { color: #cd7f32; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🏆 Leaderboard 🏆</h1>
+    <table>
+        <tr><th>Helyezés</th><th>Név</th><th>Pont</th></tr>
+        {% for i, (user, score) in enumerate(leaderboard, start=1) %}
+        <tr>
+            <td>{{ i }}</td>
+            <td>{{ user }}</td>
+            <td>{{ score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
